@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders - GamerTech</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .purchases-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: #1e1e1e;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #00ff88;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .order-card {
+            background: #121212;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.2);
+            border-color: rgba(0, 255, 136, 0.4);
+        }
+
+        .order-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .order-date {
+            color: #00ff88;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .order-id {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .order-meta-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 0.9rem;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .delivery-text {
+            color: #b3b3b3;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+
+        .order-products {
+            display: grid;
+            gap: 15px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            background: #1a1c23;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 4px;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-details {
+            flex-grow: 1;
+        }
+
+        .product-name {
+            color: #fff;
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .loading-text {
+            color: #00ff88;
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="window.location.href='index.html'">GAMERTECH</div>
+    </header>
+
+    <main>
+        <div class="purchases-container">
+            <h1 style="color: #00ff88; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 2rem;">Order History</h1>
+            
+            <div id="ordersList">
+                <div class="loading-text">Loading your orders...</div>
+            </div>
+
+            <a href="index.html" style="display: inline-block; margin-top: 1.5rem; color: #b3b3b3; text-decoration: none;">&larr; Back to Shop</a>
+        </div>
+    </main>
+
+    <script>
+        const supabaseUrl = "https://ofxnzhvfcittdbgbexmw.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9meG56aHZmY2l0dGRiZ2JleG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1OTE4MzksImV4cCI6MjA5MDE2NzgzOX0.gV4-kN-RIRPEk1DeRyz4g6ShJIr5LEQ4W-d9rWWvJbA";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = JSON.parse(localStorage.getItem('gamertech_user') || 'null');
+            if (!user) {
+                window.location.href = 'loginA.html';
+                return;
+            }
+
+            try {
+                // Fetch Orders
+                const ordersRes = await fetch(`${supabaseUrl}/rest/v1/orders?select=*&order=created_at.desc`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const orders = await ordersRes.json();
+
+                // Fetch Order Items (Joining is complex in raw REST without foreign keys set up perfectly, so doing 2 queries is safe)
+                const itemsRes = await fetch(`${supabaseUrl}/rest/v1/order_items?select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const allItems = await itemsRes.json();
+
+                const ordersList = document.getElementById('ordersList');
+
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<p style="text-align:center; color:#888;">You have no purchase history yet.</p>';
+                    return;
+                }
+
+                let html = '';
+                
+                orders.forEach(order => {
+                    // Match items to this order
+                    const myItems = allItems.filter(item => item.order_id === order.id);
+                    
+                    if(myItems.length === 0) return; // Skip empty orders
+
+                    // Format date beautifully
+                    const dateObj = new Date(order.created_at);
+                    const formattedDate = dateObj.toLocaleDateString('en-US', {
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    let itemsHtml = '';
+                    myItems.forEach(item => {
+                        const imgSource = item.product_image ? item.product_image : 'https://via.placeholder.com/60/1e2029/00ff88?text=GT';
+                        itemsHtml += `
+                            <div class="product-item">
+                                <img src="${imgSource}" class="product-image" alt="${item.product_name}">
+                                <div class="product-details">
+                                    <h4 class="product-name">${item.product_name}</h4>
+                                    <div style="font-size: 0.9rem; color: #888;">
+                                        Price: <span style="color: #00ff88;">${item.product_price}</span> 
+                                        &nbsp;|&nbsp; 
+                                        Qty: <span>${item.quantity || 1}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    // Handle Status Styles
+                    const statusText = order.status || 'Pending';
+                    const colorMap = {
+                        'pending': '#ff4b2b',
+                        'processing': '#ffaa00',
+                        'delivering': '#00bfff',
+                        'delivered': '#00ff88',
+                        'completed': '#00e67a',
+                        'cancelled': '#888'
+                    };
+                    const color = colorMap[statusText.toLowerCase()] || '#fff';
+                    const sBadge = `<span class="status-badge" style="background: ${color}22; color: ${color}; border: 1px solid ${color};">${statusText}</span>`;
+
+                    // Handle Delivery Date display
+                    const deliveryDisplay = order.delivery_date 
+                        ? `<span style="color: #fff; font-weight: bold;">${order.delivery_date}</span>` 
+                        : `<em style="color:#666;">Not scheduled yet</em>`;
+
+                    html += `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div style="display: flex; justify-content: space-between; width: 100%;">
+                                    <span class="order-date">Purchased on ${formattedDate}</span>
+                                    <span class="order-id">Order #${order.id}</span>
+                                </div>
+                                <div class="order-meta-info">
+                                    ${sBadge}
+                                    <div class="delivery-text">
+                                        📦 Est. Delivery: ${deliveryDisplay}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-products">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                ordersList.innerHTML = html || '<p style="text-align:center; color:#888;">No items found.</p>';
+
+            } catch (error) {
+                console.error("Error loading orders:", error);
+                document.getElementById('ordersList').innerHTML = '<p style="color:red; text-align:center;">Failed to load order history.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

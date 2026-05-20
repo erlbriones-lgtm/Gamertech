@@ -1,0 +1,165 @@
+.register-page {
+  background: var(--bg-dark);
+  background-image: radial-gradient(circle at 50% 0%, #1e2029 0%, var(--bg-dark) 60%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  padding: 20px;
+}
+
+.register-container {
+  background: var(--bg-surface);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 255, 136, 0.05);
+  width: 420px;
+  animation: fadeIn 0.6s ease-in;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.register-container img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 0 10px var(--primary-glow));
+}
+
+.register-container h1 {
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--primary-dim);
+}
+
+.reg-form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.reg-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.reg-form-group input,
+.reg-form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+  background: var(--bg-input);
+  color: var(--text);
+}
+
+.reg-form-group input:focus,
+.reg-form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-dim);
+  outline: none;
+  background: #16171d;
+}
+
+.btn-register {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  border: none;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all var(--transition);
+  box-shadow: 0 4px 15px var(--border-primary);
+  color: var(--bg-dark);
+  width: 100%;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.btn-register:disabled {
+  opacity: 0.7;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.register-error {
+  background: var(--danger-dim);
+  color: var(--danger);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  margin-bottom: 15px;
+  font-size: 14px;
+  border: 1px solid rgba(255, 75, 43, 0.3);
+}
+
+.register-success {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--primary);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  margin-bottom: 15px;
+  font-size: 14px;
+  border: 1px solid var(--border-primary);
+}
+
+.register-success .alert-link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+.login-link-text {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.login-link-text a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.login-link-text a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

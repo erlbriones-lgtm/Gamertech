@@ -1,0 +1,538 @@
+/* ===== CHECKOUT PAGE ENHANCEMENTS ===== */
+.checkout-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark);
+  padding-top: 2rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  margin-bottom: 2rem;
+  margin-left: 2rem;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.checkout-wrapper {
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+/* STEP INDICATOR */
+.checkout-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.4s ease;
+  opacity: 0.5;
+}
+
+.step.active {
+  opacity: 1;
+}
+
+.step.completed {
+  opacity: 1;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  transition: all 0.4s ease;
+}
+
+.step.active .step-number {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.step.completed .step-number {
+  background: var(--primary);
+  color: var(--bg-dark);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.step-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.4s;
+}
+
+.step.active .step-label {
+  color: var(--primary);
+}
+
+.step-divider {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 15px;
+  position: relative;
+  top: -10px;
+}
+
+/* MAIN CONTENT BOX */
+.order-container {
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  min-height: 400px;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+  letter-spacing: 1px;
+}
+
+/* STEP 1: SUMMARY */
+.product-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-item-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cart-item-img-placeholder {
+  width: 60px;
+  height: 60px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.item-qty {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+}
+
+.item-price {
+  font-size: 1.1rem;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.empty-cart-message {
+  text-align: center;
+  padding: 3rem 0;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.checkout-total-box {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: rgba(0, 255, 136, 0.05);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  font-size: 1.2rem;
+}
+
+.total-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.step-actions {
+  display: flex;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.step-actions.split {
+  justify-content: space-between;
+}
+
+.step-actions .right {
+  margin-left: auto;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition);
+}
+
+.btn-outline:hover {
+  border-color: var(--text);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* STEP 2: BILLING FORM */
+.billing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cyber-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.15);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.mb-2 {
+  margin-bottom: 10px;
+}
+
+/* STEP 3: PAYMENT METHODS */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.payment-card {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.payment-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.payment-card input[type="radio"] {
+  display: none;
+}
+
+.payment-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1.2rem;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+
+.payment-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.payment-info p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.selection-ring {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  transition: all 0.3s;
+}
+
+.payment-card.selected {
+  border-color: var(--primary);
+  background: rgba(0, 255, 136, 0.05);
+  box-shadow: inset 0 0 15px rgba(0, 255, 136, 0.05);
+}
+
+.payment-card.selected .payment-icon {
+  color: var(--primary);
+  background: rgba(0, 255, 136, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+.payment-card.selected .selection-ring {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.extra-payment-fields {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+  transform-origin: top;
+}
+
+.slide-down {
+  animation: slideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.submit-order {
+  font-size: 1rem;
+  padding: 12px 30px;
+}
+
+/* SUCCESS STATE */
+.success-message {
+  text-align: center;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.success-icon {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.4)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.8)); transform: scale(1.05); }
+  100% { filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.4)); transform: scale(1); }
+}
+
+.glitch-text {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+.success-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.receipt-box {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.receipt-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.receipt-row span {
+  color: var(--text-muted);
+}
+
+.receipt-row strong {
+  text-align: right;
+  max-width: 60%;
+}
+
+.mt-4 {
+  margin-top: 2rem;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 255, 136, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .checkout-steps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .step-divider {
+    display: none;
+  }
+  .step {
+    flex-direction: row;
+  }
+  .order-container {
+    padding: 1.5rem;
+  }
+}
+
+/* GCASH QR SCANNER ANIMATION */
+.qr-container {
+  position: relative;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--primary-glow);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+  transition: all 0.3s ease;
+}
+
+.qr-container:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+  transform: scale(1.02);
+}
+
+.qr-scanner-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  animation: scanQr 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes scanQr {
+  0%, 100% {
+    top: 0%;
+  }
+  50% {
+    top: 98%;
+  }
+}
+

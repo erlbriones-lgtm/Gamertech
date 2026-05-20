@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GamerTech</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: radial-gradient(circle at 50% 0%, #1e2029 0%, #121212 60%);
+        }
+
+        /* LOGIN SCREEN */
+        #loginScreen {
+            background: rgba(30, 30, 30, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(0, 255, 136, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #333;
+        }
+
+        #loginScreen h1 {
+            color: #00ff88;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #101014;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            background: #00ff88;
+            color: #121212;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .btn-action:hover {
+            background: #00e67a;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        /* DASHBOARD SCREEN */
+        #dashboardScreen {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            margin: 40px 20px;
+            background: rgba(30, 30, 30, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-top h1 {
+            margin: 0;
+            color: #00ff88;
+            font-size: 1.8rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: #ff4b2b;
+            border: 1px solid #ff4b2b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #ff4b2b;
+            color: #fff;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        /* BACK TO MAIN LINK */
+        .back-main-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #00ff88;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: bounceLeft 2s infinite ease-in-out;
+        }
+
+        .back-main-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        @keyframes bounceLeft {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+
+        /* TABS STYLING */
+        .tabs-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: #aaa;
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn.active {
+            color: #00ff88;
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.05);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInSlideUp 0.6s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* STAGGERED FORM ANIMATION */
+        .tab-content.active .form-group {
+            animation: fadeInScale 0.5s ease backwards;
+        }
+        
+        .tab-content.active .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .tab-content.active .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .tab-content.active .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .tab-content.active .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .tab-content.active .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .tab-content.active .form-group:nth-child(6) { animation-delay: 0.6s; }
+        .tab-content.active .form-group:nth-child(7) { animation-delay: 0.7s; }
+        .tab-content.active .form-group:nth-child(8) { animation-delay: 0.8s; }
+        .tab-content.active .form-group.full-width { animation-delay: 0.9s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* Modal Overlay for SweetAlert */
+        .admin-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .admin-modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .admin-confirm-box {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.95), rgba(15, 15, 15, 0.95));
+            border: 1px solid rgba(255, 75, 43, 0.5);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(255, 75, 43, 0.2), inset 0 0 15px rgba(255, 75, 43, 0.1);
+            width: 350px;
+            text-align: center;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .admin-modal-overlay.active .admin-confirm-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .admin-confirm-icon {
+            font-size: 40px;
+            color: #ff4b2b;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 75, 43, 0.5);
+        }
+
+        .admin-confirm-text {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .admin-confirm-em {
+            color: #ffaa00;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .admin-btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .admin-btn-cancel {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 1;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .admin-btn-cancel:hover { background: #444; }
+
+        .admin-btn-danger {
+            background: #ff4b2b;
+            color: #121212;
+            border: 1px solid #ff4b2b;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 1;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .admin-btn-danger:hover {
+            box-shadow: 0 0 15px rgba(255, 75, 43, 0.4);
+            background: #ff3311;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="loginScreen">
+        <h1>Admin Portal</h1>
+        <p style="color: #aaa; margin-bottom: 30px;">Sign in to manage inventory</p>
+        <div id="errorMsg" style="color: #ff4b2b; margin-bottom: 15px; display: none;">Invalid username or password.</div>
+        
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="adminUser" placeholder="Enter admin username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="adminPass" placeholder="Enter password">
+        </div>
+        <button class="btn-action" onclick="attemptLogin()">Login</button>
+        <a href="loginA.html" class="back-main-link">&larr; Back to Main Page</a>
+    </div>
+
+    <!-- 2. DASHBOARD SCREEN -->
+    <div id="dashboardScreen">
+        <div class="header-top">
+            <h1>Admin Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="tabs-header">
+            <button class="tab-btn active" onclick="switchTab('laptopTab')">💻 Add New Laptop</button>
+            <button class="tab-btn" onclick="switchTab('inventoryTab')">📦 View Inventory & Sales</button>
+            <button class="tab-btn" onclick="switchTab('ordersTab')">📊 Orders Status</button>
+            <button class="tab-btn" onclick="switchTab('staffTab')">👥 Staff Management</button>
+        </div>
+
+        <!-- LAPTOP TAB CONTENT -->
+        <div id="laptopTab" class="tab-content active">
+            <h2 style="color: #00ff88; font-size: 1.5rem; margin-bottom: 20px;">Add Laptop to Inventory</h2>
+            <form id="addLaptopForm" class="grid-form">
+                <div class="form-group">
+                    <label>Laptop Name</label>
+                    <input type="text" id="pName" required placeholder="e.g. ASUS ROG Strix">
+                </div>
+                
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" id="pPrice" required placeholder="e.g. ₱75,000">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Image URL</label>
+                    <input type="url" id="pImage" required placeholder="https://example.com/image.jpg">
+                </div>
+
+                <!-- SPECS -->
+                <div class="form-group">
+                    <label>Processor (CPU)</label>
+                    <input type="text" id="pCpu" required placeholder="e.g. Intel Core i7-13700H">
+                </div>
+
+                <div class="form-group">
+                    <label>Graphics (GPU)</label>
+                    <input type="text" id="pGpu" required placeholder="e.g. NVIDIA RTX 4070">
+                </div>
+
+                <div class="form-group">
+                    <label>Memory (RAM)</label>
+                    <input type="text" id="pRam" required placeholder="e.g. 16GB DDR5">
+                </div>
+
+                <div class="form-group">
+                    <label>Storage (SSD)</label>
+                    <input type="text" id="pStorage" required placeholder="e.g. 1TB NVMe M.2">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Display Screen</label>
+                    <input type="text" id="pDisplay" required placeholder="e.g. 15.6&quot; QHD 165Hz">
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="btn-action">Add Laptop to Live Store</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- INVENTORY TAB CONTENT -->
+        <div id="inventoryTab" class="tab-content">
+            <h2 style="color: #00bfff; font-size: 1.5rem; margin-bottom: 20px;">Laptops & Purchase Status</h2>
+
+            <!-- Total Sales Revenue Widget -->
+            <div id="totalSalesWidget" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%); border: 1px solid rgba(0, 255, 136, 0.3); padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                <div>
+                    <h3 style="margin: 0; color: #aaa; font-size: 13px; text-transform: uppercase;">Total Imputed Sales Revenue</h3>
+                    <div style="font-size: 11px; color: #666; margin-top: 4px;">Sum of all Delivered & Completed Orders</div>
+                </div>
+                <div id="totalSalesAmount" style="font-size: 2rem; font-weight: bold; color: #00ff88; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(0,255,136,0.3);">
+                    ₱0.00
+                </div>
+            </div>
+            
+            <div style="background: rgba(20,20,20,0.8); border: 1px solid #333; border-radius: 8px; padding: 0; max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff;">
+                    <thead style="background: rgba(0,0,0,0.5); position: sticky; top: 0;">
+                        <tr>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Image</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Laptop Name</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Price</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Total Sold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <tr><td colspan="4" style="text-align:center; padding:20px; color:#00ff88;">Loading inventory data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="loadInventory()" class="btn-action" style="margin-top: 15px; width: auto; font-size: 12px; padding: 8px 15px; background: transparent; border: 1px solid #00ff88; color: #00ff88;">Refresh Data</button>
+        </div>
+
+        <!-- ORDERS TAB CONTENT -->
+        <div id="ordersTab" class="tab-content">
+            <h2 style="color: #ffaa00; font-size: 1.5rem; margin-bottom: 20px;">Customer Orders Tracking</h2>
+            <p style="color: #aaa; font-size: 14px; margin-bottom: 20px;">Monitor all customer purchases and their current fulfillment status managed by Staff.</p>
+
+            <div style="background: rgba(20,20,20,0.8); border: 1px solid #333; border-radius: 8px; padding: 0; max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff;">
+                    <thead style="background: rgba(0,0,0,0.5); position: sticky; top: 0;">
+                        <tr>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Order ID</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Customer</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Items Purchased</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Amount</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Status</th>
+                            <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Est. Delivery</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr><td colspan="6" style="text-align:center; padding:20px; color:#ffaa00;">Loading live order status...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="loadOrdersOverview()" class="btn-action" style="margin-top: 15px; width: auto; font-size: 12px; padding: 8px 15px; background: transparent; border: 1px solid #ffaa00; color: #ffaa00;">Refresh Status</button>
+        </div>
+
+        <!-- STAFF TAB CONTENT -->
+        <div id="staffTab" class="tab-content">
+            <h2 style="color: #ffaa00; font-size: 1.5rem; margin-bottom: 20px;">Manage Staff Access</h2>
+            
+            <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                <!-- Add Staff Form -->
+                <div style="flex: 1; min-width: 300px; background: rgba(20,20,20,0.8); border: 1px solid #333; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #fff; font-size: 1.1rem; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #444; padding-bottom: 10px;">Register New Staff</h3>
+                    <form id="addStaffForm">
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label>Staff Email</label>
+                            <input type="email" id="staffEmail" required placeholder="e.g. staff1@gamertech.com">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Staff Password</label>
+                            <input type="password" id="staffPass" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn-action" style="background: #ffaa00; color: #121212;">Create Staff Account</button>
+                    </form>
+                    <div id="staffMsg" style="margin-top: 15px; color: #00ff88; display: none; font-size: 13px;">Staff account created successfully!</div>
+                </div>
+
+                <!-- Active Staff Table -->
+                <div style="flex: 2; min-width: 300px; background: rgba(20,20,20,0.8); border: 1px solid #333; border-radius: 8px; overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff;">
+                        <thead style="background: rgba(0,0,0,0.5);">
+                            <tr>
+                                <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Staff ID</th>
+                                <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase;">Email Address</th>
+                                <th style="padding: 15px; border-bottom: 2px solid #444; color: #aaa; font-size: 12px; text-transform: uppercase; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffTableBody">
+                            <tr><td colspan="3" style="text-align:center; padding:20px; color:#ffaa00;">Loading staff accounts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="customConfirmModal" class="admin-modal-overlay">
+        <div class="admin-confirm-box">
+            <div class="admin-confirm-icon">⚠️</div>
+            <div class="admin-confirm-text">
+                Are you sure you want to permanently remove this staff account?
+                <span id="confirmTargetObj" class="admin-confirm-em"></span>
+            </div>
+            <div class="admin-btn-group">
+                <button id="cancelConfirmBtn" class="admin-btn-cancel">Cancel</button>
+                <button id="proceedConfirmBtn" class="admin-btn-danger">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase configuration
+        const supabaseUrl = "https://ofxnzhvfcittdbgbexmw.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9meG56aHZmY2l0dGRiZ2JleG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1OTE4MzksImV4cCI6MjA5MDE2NzgzOX0.gV4-kN-RIRPEk1DeRyz4g6ShJIr5LEQ4W-d9rWWvJbA";
+
+        function switchTab(tabId) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+
+            if (tabId === 'inventoryTab') {
+                loadInventory();
+            } else if (tabId === 'ordersTab') {
+                loadOrdersOverview();
+            } else if (tabId === 'staffTab') {
+                loadStaffAccounts();
+            }
+        }
+        // Check if already logged in for this session
+        if (sessionStorage.getItem('gamertech_admin') === 'true') {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+        }
+
+        async function attemptLogin() {
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+            const btn = document.querySelector('#loginScreen .btn-action');
+            
+            errorMsg.style.display = 'none';
+            btn.textContent = 'Authenticating...';
+            btn.disabled = true;
+
+            try {
+                // Fetch Admin from Supabase 'admins' table
+                const res = await fetch(`${supabaseUrl}/rest/v1/admins?email=eq.${encodeURIComponent(user)}&password=eq.${encodeURIComponent(pass)}&select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                
+                if (!res.ok) throw new Error("Admin verification request failed.");
+                
+                const validAccount = await res.json();
+
+                if (validAccount && validAccount.length > 0) {
+                    sessionStorage.setItem('gamertech_admin', 'true');
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('dashboardScreen').style.display = 'block';
+                    errorMsg.style.display = 'none';
+                } else {
+                    errorMsg.textContent = 'Invalid admin email or password.';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = 'Error connecting to the database.';
+                errorMsg.style.display = 'block';
+            } finally {
+                btn.textContent = 'Login';
+                btn.disabled = false;
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('gamertech_admin');
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('adminUser').value = '';
+            document.getElementById('adminPass').value = '';
+        }
+
+        // Load Inventory Data
+        async function loadInventory() {
+            const tbody = document.getElementById('inventoryTableBody');
+            const totalSalesEl = document.getElementById('totalSalesAmount');
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#00ff88;">Loading...</td></tr>';
+            totalSalesEl.textContent = 'Loading...';
+            try {
+                // Fetch Products
+                const prodRes = await fetch(`${supabaseUrl}/rest/v1/products?select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const products = await prodRes.json();
+
+                // Fetch Orders to check for Completed/Delivering status
+                const ordersRes = await fetch(`${supabaseUrl}/rest/v1/orders?select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const allOrders = await ordersRes.json();
+
+                // Fetch Order Items (to count sales)
+                const itemsRes = await fetch(`${supabaseUrl}/rest/v1/order_items?select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const allOrderItems = await itemsRes.json();
+
+                // Filter for fully sold orders (Delivered, Delivering, or Completed)
+                let totalRevenue = 0;
+                const validOrderIds = allOrders.filter(o => {
+                    const st = (o.status || '').toLowerCase();
+                    return st === 'delivering' || st === 'delivered' || st === 'completed';
+                }).map(o => o.id);
+
+                // Only count items from valid/delivered orders
+                const validOrderItems = allOrderItems.filter(item => validOrderIds.includes(item.order_id));
+
+                validOrderItems.forEach(item => {
+                    // Extract numeric price from product_price string (e.g. "₱75,000" -> 75000)
+                    const priceStr = String(item.product_price || '0').replace(/[^0-9.]/g, '');
+                    const priceNum = parseFloat(priceStr) || 0;
+                    const qty = item.quantity || 1;
+                    totalRevenue += (priceNum * qty);
+                });
+
+                // Update the Sales Revenue display
+                totalSalesEl.textContent = '₱' + totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+                if (products.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#888;">No laptops in inventory.</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                products.forEach(product => {
+                    // Count how many times this product ID or Name appears in VALID delivered/completed orders
+                    const totalSold = validOrderItems.filter(item => 
+                        item.product_name === product.name || item.product_id === product.id
+                    ).reduce((acc, curr) => acc + (curr.quantity || 1), 0);
+
+                    html += `
+                        <tr style="border-bottom: 1px solid #222; transition: background 0.3s; cursor: pointer;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
+                            <td style="padding: 10px 15px;"><img src="${product.image || 'https://via.placeholder.com/50'}" style="width:50px; height:50px; object-fit:contain; border-radius:4px; background:#fff; padding:2px;"></td>
+                            <td style="padding: 10px 15px; font-weight: bold; color: #fff;">${product.name}</td>
+                            <td style="padding: 10px 15px; color: #00ff88;">${product.price}</td>
+                            <td style="padding: 10px 15px;">
+                                <span style="background: rgba(0, 191, 255, 0.1); color: #00bfff; border: 1px solid rgba(0, 191, 255, 0.3); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold;">
+                                    ${totalSold} units
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (error) {
+                console.error("Failed to load inventory", error);
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#ff4b2b;">Failed to fetch database data.</td></tr>';
+                totalSalesEl.textContent = 'Error';
+            }
+        }
+
+        // Load Orders Overiew Data
+        async function loadOrdersOverview() {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#ffaa00;">Loading...</td></tr>';
+            try {
+                // Fetch Orders
+                const ordersRes = await fetch(`${supabaseUrl}/rest/v1/orders?select=*&order=created_at.desc`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const orders = await ordersRes.json();
+
+                // Fetch Order Items just in case we need to calculate total price manually
+                const orderItemsRes = await fetch(`${supabaseUrl}/rest/v1/order_items?select=*`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const allOrderItems = await orderItemsRes.json();
+
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#888;">No recent orders.</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                orders.forEach(order => {
+                    const statusText = order.status || 'Pending';
+                    const colorMap = {
+                        'pending': '#ff4b2b',
+                        'processing': '#ffaa00',
+                        'delivering': '#00bfff',
+                        'delivered': '#00ff88',
+                        'completed': '#00e67a',
+                        'cancelled': '#888'
+                    };
+                    const color = colorMap[statusText.toLowerCase()] || '#fff';
+                    const sBadge = `<span style="background: ${color}22; color: ${color}; border: 1px solid ${color}; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; text-transform: uppercase;">${statusText}</span>`;
+
+                    const dateObj = new Date(order.created_at);
+                    const formattedDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+                    // Calculate total price and item list
+                    let displayPriceNum = 0;
+                    const myItems = allOrderItems.filter(i => i.order_id === order.id);
+                    
+                    let itemsListHtml = '';
+                    if (myItems.length > 0) {
+                        itemsListHtml = myItems.map(i => `<div style="font-size: 11px; margin-bottom: 4px; line-height: 1.2;"><span style="color: #00bfff; font-weight: bold;">${i.quantity || 1}x</span> ${i.product_name}</div>`).join('');
+                    } else {
+                        itemsListHtml = '<em style="color:#666; font-size: 11px;">No items recorded</em>';
+                    }
+
+                    if (order.total_price) {
+                        displayPriceNum = parseFloat(String(order.total_price).replace(/[^0-9.]/g, ''));
+                    } else {
+                        myItems.forEach(i => {
+                            displayPriceNum += parseFloat(String(i.product_price || '0').replace(/[^0-9.]/g, '')) * (i.quantity || 1);
+                        });
+                    }
+
+                    html += `
+                        <tr style="border-bottom: 1px solid #222; transition: background 0.3s; cursor: pointer;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
+                            <td style="padding: 10px 15px; color: #aaa; font-family: monospace;">#ORD-${order.id}<br><small>${formattedDate}</small></td>
+                            <td style="padding: 10px 15px; font-weight: bold; color: #fff;">${order.full_name || 'Guest'}<br><small style="color:#888; font-weight:normal;">${order.contact || ''}</small></td>
+                            <td style="padding: 10px 15px;">${itemsListHtml}</td>
+                            <td style="padding: 10px 15px; color: #00ff88;">₱${displayPriceNum.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                            <td style="padding: 10px 15px;">${sBadge}</td>
+                            <td style="padding: 10px 15px; color: #fff;">${order.delivery_date ? order.delivery_date : '<em style="color:#666; font-size: 12px;">Not scheduled</em>'}</td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (error) {
+                console.error("Failed to load orders", error);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#ff4b2b;">Failed to fetch database data.</td></tr>';
+            }
+        }
+
+        // Handle Add Laptop Submission to Supabase
+        document.getElementById('addLaptopForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "Adding...";
+            submitBtn.disabled = true;
+
+            const newSpecsProduct = {
+                name: document.getElementById('pName').value,
+                price: document.getElementById('pPrice').value,
+                image: document.getElementById('pImage').value,
+                cpu: document.getElementById('pCpu').value,
+                gpu: document.getElementById('pGpu').value,
+                ram: document.getElementById('pRam').value,
+                storage: document.getElementById('pStorage').value,
+                display: document.getElementById('pDisplay').value
+            };
+
+            try {
+                const response = await fetch(`${supabaseUrl}/rest/v1/products`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': supabaseKey,
+                        'Authorization': `Bearer ${supabaseKey}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=representation'
+                    },
+                    body: JSON.stringify(newSpecsProduct)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to add product to database');
+                }
+
+                alert(`${newSpecsProduct.name} has been added to Supabase Database! Check the store to see it.`);
+                this.reset();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error adding laptop. Make sure your Supabase table is set up properly.');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Handle Add Staff Selection
+        document.getElementById('addStaffForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('staffEmail').value;
+            const password = document.getElementById('staffPass').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            submitBtn.textContent = 'Creating...';
+            submitBtn.disabled = true;
+
+            try {
+                // 1. Check if email already exists in Supabase
+                const checkRes = await fetch(`${supabaseUrl}/rest/v1/staff?email=eq.${encodeURIComponent(email)}&select=id`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const existing = await checkRes.json();
+
+                if (existing && existing.length > 0) {
+                    alert('A staff account with this email already exists!');
+                    submitBtn.textContent = 'Create Staff Account';
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                // 2. Insert new staff into Supabase
+                const insertRes = await fetch(`${supabaseUrl}/rest/v1/staff`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': supabaseKey,
+                        'Authorization': `Bearer ${supabaseKey}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                if (!insertRes.ok) throw new Error('Failed to insert staff to DB');
+
+                document.getElementById('staffMsg').style.display = 'block';
+                this.reset();
+                loadStaffAccounts(); // Refresh the table list
+
+                setTimeout(() => {
+                    document.getElementById('staffMsg').style.display = 'none';
+                }, 3000);
+            } catch (error) {
+                console.error('Error creating staff:', error);
+                alert("Could not create staff. Please ensure you created a 'staff' table in Supabase with 'email' and 'password' columns.");
+            } finally {
+                submitBtn.textContent = 'Create Staff Account';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Load Staff Accounts Table
+        async function loadStaffAccounts() {
+            const tbody = document.getElementById('staffTableBody');
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:20px; color:#ffaa00;">Loading...</td></tr>';
+            try {
+                const res = await fetch(`${supabaseUrl}/rest/v1/staff?select=*&order=id.asc`, {
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+                const staffList = await res.json();
+
+                if (staffList.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:20px; color:#888;">No staff accounts found.</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                staffList.forEach(staff => {
+                    html += `
+                        <tr style="border-bottom: 1px solid #222; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
+                            <td style="padding: 12px 15px; color: #aaa; font-family: monospace;">#STF-${staff.id}</td>
+                            <td style="padding: 12px 15px; font-weight: bold; color: #fff;">${staff.email}</td>
+                            <td style="padding: 12px 15px; text-align: center;">
+                                <button onclick="triggerDeleteStaff(${staff.id}, '${staff.email}')" style="background: transparent; border: 1px solid #ff4b2b; color: #ff4b2b; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; transition: 0.3s;" onmouseover="this.style.background='#ff4b2b'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#ff4b2b';">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (error) {
+                console.error("Failed to load staff", error);
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:20px; color:#ff4b2b;">Failed to load staff accounts.</td></tr>';
+            }
+        }
+
+        // Custom Modal Logic for Delete
+        let pendingDeleteId = null;
+        const confirmModal = document.getElementById('customConfirmModal');
+        const proceedBtn = document.getElementById('proceedConfirmBtn');
+        const cancelBtn = document.getElementById('cancelConfirmBtn');
+
+        function triggerDeleteStaff(id, email) {
+            pendingDeleteId = id;
+            document.getElementById('confirmTargetObj').textContent = email;
+            confirmModal.style.display = 'flex';
+            // Force reflow
+            void confirmModal.offsetWidth;
+            confirmModal.classList.add('active');
+        }
+
+        cancelBtn.onclick = function() {
+            confirmModal.classList.remove('active');
+            setTimeout(() => confirmModal.style.display = 'none', 300);
+            pendingDeleteId = null;
+        }
+
+        proceedBtn.onclick = async function() {
+            if (!pendingDeleteId) return;
+            
+            const originalText = proceedBtn.textContent;
+            proceedBtn.textContent = "Removing...";
+            proceedBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${supabaseUrl}/rest/v1/staff?id=eq.${pendingDeleteId}`, {
+                    method: 'DELETE',
+                    headers: { 'apikey': supabaseKey, 'Authorization': `Bearer ${supabaseKey}` }
+                });
+
+                if (!res.ok) throw new Error("Delete failed");
+                
+                // Hide modal on success
+                confirmModal.classList.remove('active');
+                setTimeout(() => confirmModal.style.display = 'none', 300);
+                
+                loadStaffAccounts(); // Refresh the table list
+            } catch (error) {
+                console.error("Failed to delete", error);
+                alert("Could not remove staff. Check Supabase table permissions (RLS).");
+            } finally {
+                proceedBtn.textContent = originalText;
+                proceedBtn.disabled = false;
+                pendingDeleteId = null;
+            }
+        }
+    </script>
+</body>
+</html>

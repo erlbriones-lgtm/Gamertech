@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #00704A 0%, #008248 50%, #00A862 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .register-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 420px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-container img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .register-container h1 {
+            color: #00704A;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            padding: 11px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #00704A;
+            box-shadow: 0 0 0 0.2rem rgba(0, 112, 74, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00704A 0%, #008248 100%);
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 112, 74, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #005a3c 0%, #006d3d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 112, 74, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            transform: none;
+        }
+
+        input::placeholder, textarea::placeholder { color: #999; }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+
+        .login-link { font-size: 14px; color: #555; }
+        .login-link a { color: #00704A; font-weight: 600; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+
+        #registerError {
+            display: none;
+        }
+
+        #successMsg {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container text-center">
+        <img src="logo.png" alt="Logo">
+        <h1>Create Account</h1>
+
+        <div id="registerError" class="alert alert-danger" role="alert"></div>
+        <div id="successMsg" class="alert alert-success" role="alert">
+            Account created in Supabase! <a href="loginA.html" class="alert-link">Sign in now →</a><br>
+            <small>Redirecting automatically...</small>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+            <!-- Full Name -->
+            <div class="mb-3 text-start">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" id="fullName" name="full_name"
+                       class="form-control" placeholder="John Doe" required>
+                <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3 text-start">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email"
+                       class="form-control" placeholder="example@email.com" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3 text-start">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password"
+                       class="form-control" placeholder="At least 6 characters" required minlength="6">
+                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-4 text-start">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirm_password"
+                       class="form-control" placeholder="Re-enter your password" required>
+                <div class="invalid-feedback" id="confirmFeedback">Passwords do not match.</div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3 text-start">
+                <label for="address" class="form-label">Address</label>
+                <textarea id="address" name="address"
+                          class="form-control" placeholder="Street, City, Province, ZIP" rows="3" required></textarea>
+                <div class="invalid-feedback">Please enter your address.</div>
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-primary w-100">
+                Create Account
+            </button>
+        </form>
+
+        <hr class="divider">
+
+        <p class="login-link mb-0">
+            Already have an account? <a href="loginA.html">Sign in</a>
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const confirmFeedback = document.getElementById('confirmFeedback');
+        const successMsg = document.getElementById('successMsg');
+        const errorDiv = document.getElementById('registerError');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        const supabaseUrl = "https://ofxnzhvfcittdbgbexmw.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9meG56aHZmY2l0dGRiZ2JleG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1OTE4MzksImV4cCI6MjA5MDE2NzgzOX0.gV4-kN-RIRPEk1DeRyz4g6ShJIr5LEQ4W-d9rWWvJbA";
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Validation
+            form.classList.add('was-validated');
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('mismatch');
+                return;
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+            if (!form.checkValidity()) return;
+
+            const email = document.getElementById('email').value;
+            const pwd = document.getElementById('password').value;
+            const fullName = document.getElementById('fullName').value;
+            const address = document.getElementById('address').value;
+
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Creating Account...';
+            submitBtn.disabled = true;
+            if(errorDiv) errorDiv.style.display = 'none';
+
+            try {
+                // Using standard Fetch API to completely bypass script blocking/CDN issues
+                const response = await fetch(`${supabaseUrl}/auth/v1/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': supabaseKey,
+                        'Authorization': `Bearer ${supabaseKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: pwd,
+                        data: {
+                            full_name: fullName,
+                            address: address
+                        }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if(errorDiv) {
+                        errorDiv.textContent = data.msg || data.error_description || "Registration failed.";
+                        errorDiv.style.display = 'block';
+                    } else {
+                        alert("Error: " + (data.msg || data.error_description || "Registration failed."));
+                    }
+                    throw new Error(data.msg || "Error");
+                }
+
+                // Success - user created in Supabase!
+                if(successMsg) successMsg.style.display = 'block';
+                form.style.display = 'none';
+                
+                // Force jump safely
+                submitBtn.textContent = 'Redirecting to Login...';
+                window.location.assign("loginA.html");
+
+            } catch (error) {
+                console.error('Register error:', error);
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Live password confirm
+        confirmPassword.addEventListener('input', function () {
+            confirmPassword.setCustomValidity(
+                password.value !== confirmPassword.value ? 'mismatch' : ''
+            );
+        });
+    </script>
+</body>
+</html>

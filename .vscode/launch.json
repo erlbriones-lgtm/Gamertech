@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flutter (flutter_application_6)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "${workspaceFolder}/../flutter app/flutter_application_6",
+      "program": "${workspaceFolder}/../flutter app/flutter_application_6/lib/main.dart"
+    }
+  ]
+}
